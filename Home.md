@@ -37,19 +37,19 @@ The input datasets ...
 
 
 ```
-output <- GenerateMatchedDataset(input_cases = ...,
-                                 input_controls = ...,  
+output <- GenerateMatchedDataset(input = ...,
+                                 candidate_matches = ...,  
 				[
                                 ... = ...,
                                 ... = ...,
                                 ]
                     ) 
 ```
-<i>input_cases</i>
+<i>input</i>
 
 The input data table ...
 
-<i>input_controls</i>
+<i>candidate_matches</i>
 
 
 ...
