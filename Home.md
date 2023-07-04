@@ -9,13 +9,13 @@
 
 ## Context
 
-Matching is a common methodology to generate datasets wehere two groups of study units are balanced with respect of a set of characteristics. It is a crucial step in many observational study designs, as it provides a form of exchangeability, therefore supporting causality assessment.
+Matching is a common methodology to generate datasets where two groups of study units are balanced with respect of a set of characteristics. It is a crucial step in many observational study designs, as it provides a form of exchangeability, therefore supporting causality assessment.
 
-While [many functions are available in R](https://bookdown.org/paul/applied-causal-analysis/packages-functions.html) to support matching, that provide rich sets of functionalities such as balance verification and effect estimation, this function has a focus on the generation of the matched dataset itself and is agnostic with respect to its next use.
+While [many functions are available in R](https://bookdown.org/paul/applied-causal-analysis/packages-functions.html) to support matching, that provide rich sets of functionalities such as effect estimation, GenerateMatchedDataset has a focus on the generation of the matched dataset itself and is agnostic with respect to how this dataset will be used.
 
 ## Purpose
 
-GenerateMatchedDataset takes as input at least two datasets
+GenerateMatchedDataset takes as input at least two datasets, <i>input</i> and <i>candidate_matches</i>.
 
 ...
 
