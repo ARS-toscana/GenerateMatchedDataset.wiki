@@ -11,7 +11,7 @@
 
 Matching is a common methodology to generate datasets where two groups of study units are balanced with respect of a set of characteristics. It is a crucial step in many observational study designs, as it provides a form of exchangeability, therefore supporting causality assessment.
 
-While many functions are available in Rto support matching, including [this](https://bookdown.org/paul/applied-causal-analysis/packages-functions.html) and [this](https://kosukeimai.github.io/MatchIt/), that provide rich sets of functionalities such as effect estimation, GenerateMatchedDataset has a focus on the generation of the matched dataset itself, including the case when time-dependent variables are used to match, and is agnostic with respect to how this dataset will be used.
+While many functions are available in R to support matching, including [this](https://bookdown.org/paul/applied-causal-analysis/packages-functions.html) and [this](https://kosukeimai.github.io/MatchIt/), that provide rich sets of functionalities such as effect estimation, GenerateMatchedDataset has a focus on the generation of the matched dataset itself, including the case when time-dependent variables are used to match, and is agnostic with respect to how this dataset will be used.
 
 ## Purpose
 
