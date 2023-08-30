@@ -23,7 +23,13 @@ GenerateMatchedDataset takes as input at least two datasets, <i>input</i> and <i
 
 ## Structure of input data
 
-The input datasets ...
+The input datasets are the following
+   * main_input (mandatory): this is a dataset where each of the units of observations to be matched are listed, with one record per unit; the data model of this input dataset depends on how complex the match will be and is described in the subsection Data model of the main_input dataset
+   * candidate_matches (mandatory): this is a dataset where each of the units of observations that are candidate matches for the units of main_input are listed, with one record per unit; the data model of this input dataset depends on how complex the match will be and is described in the subsection Data model of the candidate_matches dataset
+* time_dependent_variables_datasets (non mandatory): this is a list of datasets, each including one or more time-dependent variables observed on the unit of observations of candidate_matches; the concept of time-dependent variables is described in the page Datasets of time-dependent variables, and the specific data model of this input dataset is described in the subsection Data model of the time_dependent_variables_datasets dataset
+
+### Data model of the candidate_matches dataset
+
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
 
@@ -37,7 +43,7 @@ The input datasets ...
 
 
 ```
-output <- GenerateMatchedDataset(input = ...,
+output <- GenerateMatchedDataset(main_input = ...,
                                  candidate_matches = ...,  
 				[
                                 ... = ...,
