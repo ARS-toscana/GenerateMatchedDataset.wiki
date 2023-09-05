@@ -15,9 +15,7 @@ While many functions are available in R to support matching, including [this](ht
 
 ## Purpose
 
-GenerateMatchedDataset takes as input at least two datasets, <i>input</i> and <i>candidate_matches</i>.
-
-...
+GenerateMatchedDataset takes as input at least two datasets, <i>main_input</i> and <i>candidate_matches</i>, each listing units of observations just once. It generates pairwise combinations of the units of observations, matched on a number of criteria, which may or may not involve time. A limited number of pairs per each unit of observation of <i>main_input</i> may be specified, or the complete set of pairs may be generated, if requested and if memory allows.
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
 
