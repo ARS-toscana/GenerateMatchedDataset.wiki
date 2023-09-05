@@ -17,10 +17,14 @@ While many functions are available in R to support matching, including [this](ht
 
 GenerateMatchedDataset takes as input at least two datasets, <i>main_input</i> and <i>candidate_matches</i>, each listing units of observations just once. It generates pairwise combinations of the units of observations, matched on a number of criteria, which may or may not involve time. A limited number of pairs per each unit of observation of <i>main_input</i> may be specified, or the complete set of pairs may be generated, if requested and if memory allows.
 
-There are three types of matching supported by this function, of increasing complexity
+This function supports three types of matching, of increasing complexity
    * <b>on variables</b> this is a type of matching where time is not involved: units of observations in the <i>main_input</i> dataset are matched to those in <i>candidate_matches</i> simply based on the values of a list of variables
    * <b>on variables, date, and TI variables</b> this is a type of matching where time is involved, in a relatively simple manner: units of observations in the <i>main_input</i> dataset are matched to those in <i>candidate_matches</i> based on a date, and units in <i>candidate_matches</i> may also be included in <i>main_input</i>, just on a different time span; however, matching is still simply based on the values of a list of variables that never change across time, that is, are time-indipendent variables (TI variables)
    * <b>on variables, date, TI variables and TD variables</b> as in the previous case, matching is occurring on specified dates; in addition, matching variables may also include some time-dependent variables (TD variables). See the page [Datasets of TD variables](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables) for an explanation of what these variables are and how they are stored.
+
+Additionally, within each of the previous types of matching, the matching with a variable (irrespective of whether it is TI or TD) may fall in one of two types
+   * <b>exact</b>: this applies to all variable types, and requests that the value of the variable in the unit in <i>main_input</i> is equal to the value in the unit in <i>candidate_matches</i>
+   * <b>within a range</b>: this only applies to numeric or date types, and requests that the value of the variable in the unit in <i>main_input</i> falls within a range (-infalue,supvalue) centered in the value in the unit in <i>candidate_matches</i> 
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
 
