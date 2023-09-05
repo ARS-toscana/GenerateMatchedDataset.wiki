@@ -17,6 +17,11 @@ While many functions are available in R to support matching, including [this](ht
 
 GenerateMatchedDataset takes as input at least two datasets, <i>main_input</i> and <i>candidate_matches</i>, each listing units of observations just once. It generates pairwise combinations of the units of observations, matched on a number of criteria, which may or may not involve time. A limited number of pairs per each unit of observation of <i>main_input</i> may be specified, or the complete set of pairs may be generated, if requested and if memory allows.
 
+There are three types of matching supported by this function, of increasing complexity
+   * <b>on variables</b> this is a type of matching where time is not involved: units of observations in the <i>main_input</i> dataset are matched to those in <i>candidate_matches</i> simply based on the values of a list of variables
+   *<b>on variables, date, and TI variables</b> this is a type of matching where time is involved, in a relatively simple manner: units of observations in the <i>main_input</i> dataset are matched to those in <i>candidate_matches</i> based on a date, and units in <i>candidate_matches</i> may also be included in <i>main_input</i>, just on a different time span; however, matching is still simply based on the values of a list of variables that never change across time, that is, are time-indipendent variables (TI variables)
+   *<b>on variables, date, TI variables and TD variables</b> as in the previous case, matching is occurring on specified dates; in addition, matching variables may also include some time-dependent variables (TD variables). See the page Datasets of TD variables for an explanation of what these variables are and how they are stored.
+
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
 
 ## Structure of input data
@@ -24,10 +29,23 @@ GenerateMatchedDataset takes as input at least two datasets, <i>main_input</i> a
 The input datasets are the following
    * main_input (mandatory): this is a dataset where each of the units of observations to be matched are listed, with one record per unit; the data model of this input dataset depends on how complex the match will be and is described in the subsection Data model of the main_input dataset
    * candidate_matches (mandatory): this is a dataset where each of the units of observations that are candidate matches for the units of main_input are listed, with one record per unit; the data model of this input dataset depends on how complex the match will be and is described in the subsection Data model of the candidate_matches dataset
-* time_dependent_variables_datasets (non mandatory): this is a list of datasets, each including one or more time-dependent variables observed on the unit of observations of candidate_matches; the concept of time-dependent variables is described in the page Datasets of time-dependent variables, and the specific data model of this input dataset is described in the subsection Data model of the time_dependent_variables_datasets dataset
+* TD_variables_datasets (non mandatory): this is a list of datasets, each including one or more TD variables observed on the unit of observations of candidate_matches; the concept of TD variables is described in the page Datasets of TD variables, and the specific data model of this input dataset is described in the subsection Data model of the TD_variables_datasets dataset(s)
+
+### Data model of the main_input dataset
+
+The data model of the <i>main_input</i> dataset is specified via
+
+* <i>unit_of_observation</i> (mandatory): this is the name of a variable that may be string or integer, and must have the same name and type across all input datasets
+* <i>date</i> (non mandatory): this is the name of a date variable, it may be specified if the mathcing is based on a date
+* <i>
 
 ### Data model of the candidate_matches dataset
 
+...
+
+### Data model of the TD_variables_datasets dataset(s)
+
+...
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
 
@@ -42,16 +60,18 @@ The input datasets are the following
 
 ```
 output <- GenerateMatchedDataset(main_input = ...,
-                                 candidate_matches = ...,  
+                                candidate_matches = ...,
+                                unit_of_observation = ...,
+                                type of matching = ['on variables', 'on variables, date, and TI variables', 'on variables, date, TI variables and TD variables'],  
 				[
                                 ... = ...,
                                 ... = ...,
                                 ]
                     ) 
 ```
-<i>input</i>
+<i>main_input</i>
 
-The input data table ...
+The main_input data table ...
 
 <i>candidate_matches</i>
 
