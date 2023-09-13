@@ -2,21 +2,21 @@ Time-dependent variables, in brief, TD variables, are variables storing a state 
 
 A TD-variable dataset is <b>TD-single-variable dataset</b> if it bears the values of a single variable, as follows
 
-|person_id|start_date|end_date|valuevar|
+|person_id|start_date|end_date|value_of_address|
 |----------|----------|----------|----------|
-|P01|1|27|A |
-|P01|28|760|B|
-|P02|1|356|B|
-|P02|357|562|C|
+|P01|1|27|Berlin |
+|P01|28|760|Rome|
+|P02|1|356|Rome|
+|P02|357|562|Paris|
 
 and is a <b>TD-multi-variable dataset</b> if it bears the values of multiple variables, as follows
 
-|person_id|start_date|end_date|valuevar1|valuevar2|valuevar3|
+|person_id|start_date|end_date|value_of_address|value_of_date_last_vaccination|value_of_number_of_medicines|
 |----------|----------|----------|----------|----------|----------|
-|P01|1|15|A|15Jan2012|4|
-|P01|16|27|A|23Oct2022|4|
-|P01|28|720|B|23Oct2022|4|
-|P01|721|760|B|23Oct2022|5|
+|P01|1|15|Berlin|15Jan2012|4|
+|P01|16|27|Berlin|23Oct2022|4|
+|P01|28|720|Rome|23Oct2022|4|
+|P01|721|760|Rome|23Oct2022|5|
 
 # Codebook and data model of a TD-variable dataset
 
