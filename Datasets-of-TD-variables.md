@@ -52,6 +52,6 @@ The TD-variable dataset should contain the following variables
 
 ## Creating a TD-multi-variable dataset based on TD-single-variable datasets
 
-The function [MergeTimeDependentVariables](https://github.com/ARS-toscana/MergeTimeDependentVariables/wiki) creates TD-multi-variable dataset based on TD-single-variable datasets.
+The function [MergeTimeDependentVariables](https://github.com/ARS-toscana/MergeTimeDependentVariables/wiki) can be used to create a TD-multi-variable dataset based on TD-single-variable datasets. Visit the [wiki of MergeTimeDependentVariables](https://github.com/ARS-toscana/MergeTimeDependentVariables/wiki) to learn how to use this function.
 
 [Back to the GenerateMatchedDataset Wiki](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
