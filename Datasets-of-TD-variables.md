@@ -1,3 +1,12 @@
+## Contents
+
+* [Definitions](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#context)
+* [Codebook and data model of a TD-variable dataset](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#purpose)
+* [Creating a TD-single-variable dataset from longitudinal data](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#structure-of-input-data)
+* [Creating a TD-multi-variable dataset based on TD-single-variable datasets](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#structure-of-output-data)
+
+## Definitions 
+
 Time-dependent variables, in brief, TD variables, are variables storing a state of the unit of observation whose value may change across time. An example may be the address, or the history of covid infections, or ageband. 
 
 A TD-variable dataset is a <b>TD-single-variable dataset</b> if it bears the values of a single variable, as follows
@@ -20,7 +29,7 @@ and is a <b>TD-multi-variable dataset</b> if it bears the values of multiple var
 
 TD variables are different from variables indicating a time-independent state, such as birth date. 
 
-# Codebook and data model of a TD-variable dataset
+## Codebook and data model of a TD-variable dataset
 
 TD-variable datasets should be specified in a codebook with
   * the complete span of time across which the TD variable(s) are observed for each unit of observation;
@@ -37,11 +46,11 @@ The TD-variable dataset should contain the following variables
   * the start and end date of each record: such time spans cannot overlap across multiple records of the same unit of observation; if no end date is available, is is assumed that it is the day before the start of the next record of the same unit of observation, or the end of the study period
   * the value that the variable(s) has/have between start and end date of the record
 
-# Creating a TD-single-variable dataset with simple algorithms
+## Creating a TD-single-variable dataset from longitudinal data
 
 ...
 
-# Creating a TD-multi-variable dataset based on TD-single-variable datasets
+## Creating a TD-multi-variable dataset based on TD-single-variable datasets
 
 The function [MergeTimeDependentVariables](https://github.com/ARS-toscana/MergeTimeDependentVariables/wiki) creates TD-multi-variable dataset based on TD-single-variable datasets.
 
