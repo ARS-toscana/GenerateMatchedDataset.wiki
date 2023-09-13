@@ -48,7 +48,22 @@ The TD-variable dataset should contain the following variables
 
 ## Creating a TD-single-variable dataset from longitudinal data
 
+### At least one record, ever
+
 ...
+
+### At least one record in the past X days
+
+...
+
+### At least one record in the past X days OR at least one different record in the past Y days
+
+...
+
+### At least one record in the past X days AND at least one different record in the past Y days
+
+...
+
 
 ## Creating a TD-multi-variable dataset based on TD-single-variable datasets
 
