@@ -1,4 +1,4 @@
-Time-dependent variables, in brief, TD variables, are variables storing a state of the unit of observation whose value change across time. An example may be the address, or the history of covid infections, or ageband. This is different from variables indicating a time-independent state, such as birth date. TD variables are also different from date variables that record the date when an event occur, because they store a state that has a start and an end.
+Time-dependent variables, in brief, TD variables, are variables storing a state of the unit of observation whose value change across time. An example may be the address, or the history of covid infections, or ageband. This is different from variables indicating a time-independent state, such as birth date. TD variables are also different from date variables that record the date when an event occur, because TD variables store a state that has a start and an end.
 
 A TD-variable dataset is <b>TD-single-variable dataset</b> if it bears the values of a single variable, as follows
 
