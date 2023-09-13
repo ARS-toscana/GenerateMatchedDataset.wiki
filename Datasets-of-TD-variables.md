@@ -18,7 +18,7 @@ and is a <b>TD-multi-variable dataset</b> if it bears the values of multiple var
 |P01|28|720|Rome|23Oct2022|4|
 |P01|721|760|Rome|23Oct2022|5|
 
-TD variables are different from variables indicating a time-independent state, such as birth date. TD variables are also different from date variables that record the moment when an event occur, because TD variables store a state that has a start and an end.
+TD variables are different from variables indicating a time-independent state, such as birth date. 
 
 # Codebook and data model of a TD-variable dataset
 
