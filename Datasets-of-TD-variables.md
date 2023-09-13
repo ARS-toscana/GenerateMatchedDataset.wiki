@@ -21,7 +21,7 @@ and is a <b>TD-multi-variable dataset</b> if it bears the values of multiple var
 # Codebook and data model of a TD-variable dataset
 
 TD-variable datasets should be specified in a codebook with
-  * the complete span of time across which they are observed for each unit of observation;
+  * the complete span of time across which the TD variable(s) are observed for each unit of observation;
   * for each variable
       * the type;
       * the admissible values, including missing if admissible;
