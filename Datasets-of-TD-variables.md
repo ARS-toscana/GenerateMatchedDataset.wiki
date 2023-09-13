@@ -1,6 +1,6 @@
 Time-dependent variables, in brief, TD variables, are variables storing a state of the unit of observation whose value change across time. An example may be the address, or the history of covid infections, or ageband. 
 
-A TD-variable dataset is <b>TD-single-variable dataset</b> if it bears the values of a single variable, as follows
+A TD-variable dataset is a <b>TD-single-variable dataset</b> if it bears the values of a single variable, as follows
 
 |person_id|start_date|end_date|value_of_address|
 |----------|----------|----------|----------|
