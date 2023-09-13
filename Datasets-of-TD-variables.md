@@ -1,9 +1,9 @@
 ## Contents
 
-* [Definitions](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#context)
-* [Codebook and data model of a TD-variable dataset](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#purpose)
-* [Creating a TD-single-variable dataset from longitudinal data](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#structure-of-input-data)
-* [Creating a TD-multi-variable dataset based on TD-single-variable datasets](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#structure-of-output-data)
+* [Definitions](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables#definitions)
+* [Codebook and data model of a TD-variable dataset](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables#codebook-and-data-model-of-a-td-variable-dataset)
+* [Creating a TD-single-variable dataset from longitudinal data](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables#creating-a-td-single-variable-dataset-from-longitudinal-data)
+* [Creating a TD-multi-variable dataset based on TD-single-variable datasets](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables#creating-a-td-multi-variable-dataset-based-on-td-single-variable-datasets)
 
 ## Definitions 
 
