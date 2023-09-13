@@ -23,9 +23,11 @@ and is a <b>TD-multi-variable dataset</b> if it bears the values of multiple var
 TD-variable datasets should be specified in a codebook with
   * the complete span of time across which the TD variable(s) are observed for each unit of observation;
   * for each variable
+      * the description;
       * the type;
       * the admissible values, including missing if admissible;
-      * the default value, if any;
+      * the default value, if any.
+
 An example of codebook of a TD-single-variable dataset is [here](https://vac4eu.github.io/CVM/step_4/d3-td-condi/).
 
 The TD-variable dataset should contain the following variables
