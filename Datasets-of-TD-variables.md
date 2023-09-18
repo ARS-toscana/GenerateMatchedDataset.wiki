@@ -50,7 +50,7 @@ The TD-variable dataset should contain the following variables
 
 ### At least one record, ever
 
-This is a variable that turns to 1 the first time when a person is recorded with a family of records, and never turns 0 again. Before that moment, the value of the variable is 0, starting with the moment when the person enters the study)
+This is a variable that turns to 1 the first time when a person is recorded with a family of records, and never turns 0 again. Before that moment, the value of the variable is 0, starting with the moment when the person enters the study
 
 1) we first create the TD-variable dataset where the presence in the study is stored as a TD-variable, for example we have a population of 3 subjects as follows
 
@@ -67,7 +67,7 @@ This is a variable that turns to 1 the first time when a person is recorded with
 |P02|50|
 |P03|75|
 
-3) we merge the previous two datasets to retrieve the end of study period for each subject in D_EVENT, and set value_of_variable as 1 in such periods
+3) we create the end of the period, by mergin the previous two datasets to retrieve the end of study period for each subject in D_EVENT, and set value_of_variable as 1 in such periods
 
 |person_id|date_of_event|end_of_study_period|value_of_variable|
 |----------|----------|----------|----------|
@@ -80,12 +80,64 @@ This is a variable that turns to 1 the first time when a person is recorded with
 |----------|----------|----------|----------|
 |P01|1|675|0 |
 |P02|100|760|1|
-|P03|1|75|0 |
-|P03|76|675|1 |
+|P03|1|74|0 |
+|P03|75|675|1 |
 
 ### At least one record in the past X days
 
-...
+This is a variable that turns to 1 the whenever a person is recorded with a family of records, and turns 0 after X = 90 days. Before the first such record moment, the value of the variable is 0, starting with the moment when the person enters the study
+
+1) we first create the TD-variable dataset where the presence in the study is stored as a TD-variable, for example we have a population of 3 subjects as follows
+
+|person_id|start_date|end_date|value_of_in_study_period|
+|----------|----------|----------|----------|
+|P01|1|675|1 |
+|P02|100|760|1|
+|P03|1|675|1 |
+
+2) we create the dataset D_EVENT where all the record of interest are stored. Assume that P01 never has a record of interest, P02 has it before the study starts, and then another time after 200 days, and P03 has it during the study three times, once after 80 days, and the second time after 300 days, as follows
+
+|person_id|date_of_event|
+|----------|----------|
+|P02|50|
+|P02|250|
+|P03|75|
+|P03|155|
+|P03|455|
+
+3) we create the end of the period, by adding 90 to each date of event
+
+|person_id|date_of_event|end_date|value_of_variable|
+|----------|----------|----------|----------|
+|P02|50|140|1|
+|P02|250|340|1|
+|P03|75|165|1|
+|P03|155|245|1|
+|P03|455|545|1|
+
+4) we collapse all the records having the same value 1, using the CreateSpells function: the fist two periods of P03 collapse into one
+
+|person_id|date_of_event|end_date|value_of_variable|
+|----------|----------|----------|----------|
+|P02|50|140|1|
+|P02|250|340|1|
+|P03|75|245|1|
+|P03|455|545|1|
+
+5) as in the previous example, we use the function [data.dable::Foverlaps](https://www.rdocumentation.org/packages/data.table/versions/1.14.8/topics/foverlaps) to merge the two datasets and obtain the requested TD-single-variable dataset. Note that P0 is always 0, while P2 starts as 1 but then turns 0, then 1 again, then again 0, and P3 starts with 0, and also turns 1 twice before getting back to 0.
+
+|person_id|start_date|end_date|value_of_variable|
+|----------|----------|----------|----------|
+|P01|1|675|0 |
+|P02|100|140|1|
+|P02|141|249|0|
+|P02|250|340|1|
+|P02|341|760|1|
+|P03|1|74|0 |
+|P03|75|245|1 |
+|P03|246|454|0 |
+|P03|455|545|1 |
+|P03|546|675|0 |
 
 ### At least one record in the past X days OR at least one different record in the past Y days
 
