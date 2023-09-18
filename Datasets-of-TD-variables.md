@@ -74,7 +74,7 @@ This is a variable that turns to 1 the first time when a person is recorded with
 |P02|50|760|1|
 |P03|75|675|1|
 
-4) We use the function data.dable::Foverlaps to merge the two datasets and obtain the requested TD-single-variable dataset
+4) We use the function [data.dable::Foverlaps](https://www.rdocumentation.org/packages/data.table/versions/1.14.8/topics/foverlaps) to merge the two datasets and obtain the requested TD-single-variable dataset
 
 |person_id|start_date|end_date|value_of_variable|
 |----------|----------|----------|----------|
