@@ -50,7 +50,31 @@ The TD-variable dataset should contain the following variables
 
 ### At least one record, ever
 
-...
+This is a variable that turns to 1 the first time when a person is recorded with a family of records, and never turns 0 again. Before that moment, the value of the variable is 0, starting with the moment when the person enters the study)
+
+1) we first create the TD-variable dataset where the presence in the study is stored as a TD-variable, for example we have a population of 3 subjects as follows
+
+|person_id|start_date|end_date|value_of_in_study_period|
+|----------|----------|----------|----------|
+|P01|1|675|1 |
+|P02|100|760|1|
+|P03|1|675|1 |
+
+2) we create the dataset where the first record of interest is stored. Assume that P01 never has a record of interest, P02 has it before the study starts, and P03 has it during the study, as follows
+
+|person_id|date_of_event|
+|----------|----------|
+|P02|50|
+|P03|75|
+
+3) WE use the function data.dable::Foverlaps to merge the two datasets and obtain the requested TD-single-variable dataset
+
+|person_id|start_date|end_date|value_of_variable|
+|----------|----------|----------|----------|
+|P01|1|675|0 |
+|P02|100|760|1|
+|P03|1|75|0 |
+|P03|76|675|1 |
 
 ### At least one record in the past X days
 
