@@ -60,14 +60,21 @@ This is a variable that turns to 1 the first time when a person is recorded with
 |P02|100|760|1|
 |P03|1|675|1 |
 
-2) we create the dataset where the first record of interest is stored. Assume that P01 never has a record of interest, P02 has it before the study starts, and P03 has it during the study, as follows
+2) we create the dataset D_EVENT where the first record of interest is stored. Assume that P01 never has a record of interest, P02 has it before the study starts, and P03 has it during the study, as follows
 
 |person_id|date_of_event|
 |----------|----------|
 |P02|50|
 |P03|75|
 
-3) WE use the function data.dable::Foverlaps to merge the two datasets and obtain the requested TD-single-variable dataset
+3) we merge the previous two datasets to retrieve the end of study period for each subject in D_EVENT, and set value_of_variable as 1 in such periods
+
+|person_id|date_of_event|end_of_study_period|value_of_variable|
+|----------|----------|----------|----------|
+|P02|50|760|1|
+|P03|75|675|1|
+
+4) We use the function data.dable::Foverlaps to merge the two datasets and obtain the requested TD-single-variable dataset
 
 |person_id|start_date|end_date|value_of_variable|
 |----------|----------|----------|----------|
