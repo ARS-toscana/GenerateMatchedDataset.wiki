@@ -76,7 +76,7 @@ This is a variable that turns to 1 the first time when a person is recorded with
 |P02|50|760|1|
 |P03|75|675|1|
 
-4) We use the function [data.dable::Foverlaps](https://www.rdocumentation.org/packages/data.table/versions/1.14.8/topics/foverlaps) to merge the two datasets and obtain the requested TD-single-variable dataset
+4) We use the function [data.dable::foverlaps](https://www.rdocumentation.org/packages/data.table/versions/1.14.8/topics/foverlaps) to merge the two datasets and obtain the requested TD-single-variable dataset
 
 |person_id|start_date|end_date|value_of_variable|
 |----------|----------|----------|----------|
@@ -126,7 +126,7 @@ This is a variable that turns to 1 the whenever a person is recorded with a fami
 |P03|75|245|1|
 |P03|455|545|1|
 
-5) as in the previous example, we use the function [data.dable::Foverlaps](https://www.rdocumentation.org/packages/data.table/versions/1.14.8/topics/foverlaps) to merge the two datasets and obtain the requested TD-single-variable dataset. Note that P0 is always 0, while P2 starts as 1 but then turns 0, then 1 again, then again 0, and P3 starts with 0, and also turns 1 twice before getting back to 0.
+5) as in the previous example, we use the function [data.dable::foverlaps](https://www.rdocumentation.org/packages/data.table/versions/1.14.8/topics/foverlaps) to merge the two datasets and obtain the requested TD-single-variable dataset. Note that P0 is always 0, while P2 starts as 1 but then turns 0, then 1 again, then again 0, and P3 starts with 0, and also turns 1 twice before getting back to 0.
 
 |person_id|start_date|end_date|value_of_variable|
 |----------|----------|----------|----------|
@@ -152,6 +152,8 @@ This is a variable that turns to 1 the whenever a person is recorded with a fami
 
 ## Creating a TD-multi-variable dataset based on TD-single-variable datasets
 
-The function [MergeTimeDependentVariables](https://github.com/ARS-toscana/MergeTimeDependentVariables/wiki) can be used to create a TD-multi-variable dataset based on TD-single-variable datasets. Visit the [wiki of MergeTimeDependentVariables](https://github.com/ARS-toscana/MergeTimeDependentVariables/wiki) to learn how to use this function.
+The function [data.dable::foverlaps](https://www.rdocumentation.org/packages/data.table/versions/1.14.8/topics/foverlaps) can be used to create a TD-multi-variable dataset based on TD-single-variable datasets. 
+
+
 
 [Back to the GenerateMatchedDataset Wiki](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
