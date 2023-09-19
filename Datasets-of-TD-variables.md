@@ -115,7 +115,7 @@ df_between_after:
 |----------|----------|----------|----------|
 |P03|75|300|1|
 
-6) finally we can merge df_trivial, df_between_before, df_between_after and then order it.
+7) finally we can merge df_trivial, df_between_before, df_between_after and then order it.
 
 |person_id|start_date|end_date|value_of_variable|
 |----------|----------|----------|----------|
