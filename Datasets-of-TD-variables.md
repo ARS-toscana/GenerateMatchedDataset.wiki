@@ -52,15 +52,16 @@ The TD-variable dataset should contain the following variables
 
 ### At least one record, ever
 
-This is a variable that turns to 1 the first time when a person is recorded with a family of records, and never turns 0 again. Before that moment, the value of the variable is 0, starting with the moment when the person enters the study
+This is a variable that turns to 1 the first time when a person is recorded with a family of records and never turns 0 again. Before that moment, the value of the variable is 0, starting with the moment when the person enters the study
 
 1) we first create the TD-variable dataset where the presence in the study is stored as a TD-variable, for example we have a population of 3 subjects as follows
 
 |person_id|start_date|end_date|value_of_in_study_period|
 |----------|----------|----------|----------|
-|P01|1|675|1 |
+|P01|1|675|1|
 |P02|100|760|1|
-|P03|1|675|1 |
+|P03|1|300|1|
+|P03|500|675|1|
 
 2) we create the dataset D_EVENT where the first record of interest is stored. Assume that P01 never has a record of interest, P02 has it before the study starts, and P03 has it during the study, as follows
 
@@ -69,21 +70,60 @@ This is a variable that turns to 1 the first time when a person is recorded with
 |P02|50|
 |P03|75|
 
-3) we create the end of the period, by mergin the previous two datasets to retrieve the end of study period for each subject in D_EVENT, and set value_of_variable as 1 in such periods
+3) we merge TD-variable and D_EVENT with a left join. This will retain all TD-variable rows
 
-|person_id|date_of_event|end_of_study_period|value_of_variable|
+|person_id|start_date|end_date|date_of_event|
 |----------|----------|----------|----------|
-|P02|50|760|1|
-|P03|75|675|1|
+|P01|1|675|NA|
+|P02|100|760|50|
+|P03|1|300|75|
+|P03|500|675|75|
 
-4) We use the function [data.dable::foverlaps](https://www.rdocumentation.org/packages/data.table/versions/1.14.8/topics/foverlaps) to merge the two datasets and obtain the requested TD-single-variable dataset
+4) we split the merged dataset. df_between will contain only rows where date_of_event is between start_date and end_date (start_date EXCLUDED). df_trivial contains all the remaining rows
+
+df_between: 
+|person_id|start_date|end_date|date_of_event|
+|----------|----------|----------|----------|
+|P03|1|300|75|
+
+df_trivial: 
+|person_id|start_date|end_date|date_of_event|
+|----------|----------|----------|----------|
+|P01|1|675|NA|
+|P02|100|760|50|
+|P03|500|675|75|
+
+5) we can set value_of_variable inside df_trivial as 1 if date_of_event is not missing and less or equal than the start_date. 0 otherwise
 
 |person_id|start_date|end_date|value_of_variable|
 |----------|----------|----------|----------|
-|P01|1|675|0 |
+|P01|1|675|0|
 |P02|100|760|1|
-|P03|1|74|0 |
-|P03|75|675|1 |
+|P03|500|675|1|
+
+6) then we split df_between in two dataset.
+The first one will censor the end_date at the moment before the date_of_event. value_of_variable will be set to 0
+The second one will censor the start_date at the moment of the date_of_event. value_of_variable will be set to 1
+
+df_between_before:
+|person_id|start_date|end_date|value_of_variable|
+|----------|----------|----------|----------|
+|P03|1|74|0|
+
+df_between_after:
+|person_id|start_date|end_date|value_of_variable|
+|----------|----------|----------|----------|
+|P03|75|300|1|
+
+6) finally we can merge df_trivial, df_between_before, df_between_after and then order it.
+
+|person_id|start_date|end_date|value_of_variable|
+|----------|----------|----------|----------|
+|P01|1|675|0|
+|P02|100|760|1|
+|P03|1|74|0|
+|P03|75|300|1|
+|P03|500|675|1|
 
 ### At least one record in the past X days
 
