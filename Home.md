@@ -63,22 +63,109 @@ The data model of the <i>main_input</i> dataset is specified via
 
 
 ```
-output <- GenerateMatchedDataset(main_input = ...,
+output <- GenerateMatchedDataset(exposed = ...,
                                 candidate_matches = ...,
                                 unit_of_observation = ...,
                                 type of matching = ['on variables', 'on variables, date, and TI variables', 'on variables, date, TI variables and TD variables'],  
 				[
-                                ... = ...,
-                                ... = ...,
+                                time_variable_in_exposed = ...,
+                                time_variables_in_candidate _matches = ...,
+                                variables_with_exact_matching = ...,
+                                variables_with_range_matching = ...,
+                                range_of_variables_with_range_matching = ...,                              
+                                rule_for_matching_on_dates = ...,                              
+                                output_matching = ...,                                
+                                sample_size_per_exposed = 1,                                
+                                number_of_bootstrapping_samples = ...,                                
+                                methodology_for_bootstrapping = ...,
+                                type_of_sampling = ...,
+                                exclude_sameUoO = TRUE,
+                                algorithm_for_matching = ...,
+                                threshold = ...,
+                                technical_details_of_matching = ...
                                 ]
                     ) 
 ```
-<i>main_input</i>
+[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
 
-The main_input data table ...
+
+<i>exposed</i>
+
+The exposed data table ...
+
+...
 
 <i>candidate_matches</i>
 
+...
+
+<i>unit_of_observation</i>
+                                
+...
+
+<i>type of matching</i> 
+
+'on variables', 'on variables, date, and TI variables', 'on variables, date, TI variables and TD variables'],  
+
+...
+
+<i>time_variable_in_exposed</i>
+
+...
+
+<i>time_variables_in_candidate _matches</i>
+
+...
+
+<i>variables_with_exact_matching</i>
+
+...
+
+<i>variables_with_range_matching</i>
+
+...
+
+<i>range_of_variables_with_range_matching</i>
+
+...
+
+<i>rule_for_matching_on_dates</i>
+
+...
+
+<i>output_matching</i>
+
+...
+
+<i>sample_size_per_exposed</i>
+
+...
+
+<i>number_of_bootstrapping_samples</i>
+
+...
+
+<i>methodology_for_bootstrapping</i>
+
+...
+
+<i>type_of_sampling</i>
+
+...
+
+<i>exclude_sameUoO</i>
+
+...
+
+<i>algorithm_for_matching</i>
+
+...
+
+<i>threshold</i>
+
+...
+
+<i>technical_details_of_matching</i>
 
 ...
 
