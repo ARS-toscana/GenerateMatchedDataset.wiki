@@ -15,7 +15,7 @@ While many functions are available in R to support matching, including [this](ht
 
 ## Purpose
 
-GenerateMatchedDataset takes as input at least two datasets, <i>main_input</i> and <i>candidate_matches</i>, each listing units of observations just once. It generates pairwise combinations of the units of observations, matched on a number of criteria, which may or may not involve time. A limited number of pairs per each unit of observation of <i>main_input</i> may be specified, or the complete set of pairs may be generated, if requested and if memory allows.
+GenerateMatchedDataset takes as input at least two datasets, <i>exposed</i> and <i>candidate_matches</i>. The former lists units of observations just once, the latter may observe units of observations across time. GenerateMatchedDataset generates pairwise combinations of the units of observations, matched on a number of criteria, which may or may not involve time. The complete set of pairs may be generated, or, a sampling and/or bootstrapping strategy may be specified.
 
 This function supports three types of matching, of increasing complexity
    * <b>on variables</b> this is a type of matching where time is not involved: units of observations in the <i>main_input</i> dataset are matched to those in <i>candidate_matches</i> simply based on the values of a list of variables
@@ -31,16 +31,16 @@ Additionally, within each of the previous types of matching, the matching with a
 ## Structure of input data
 
 The input datasets are the following
-   * main_input (mandatory): this is a dataset where each of the units of observations to be matched are listed, with one record per unit; the data model of this input dataset depends on how complex the match will be and is described in the subsection Data model of the main_input dataset
+   * exxposedataset depends on how complex the match will be and is described in the subsection Data model of the main_input dataset
    * candidate_matches (mandatory): this is a dataset where each of the units of observations that are candidate matches for the units of main_input are listed, with one record per unit; the data model of this input dataset depends on how complex the match will be and is described in the subsection Data model of the candidate_matches dataset
    * TD_variables_datasets (non mandatory): this is a list of datasets, each including one or more TD variables observed on the unit of observations of candidate_matches; the concept of TD variables is described in the page [Datasets of TD variables](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables), and the specific data model of this input dataset is described in the subsection Data model of the TD_variables_datasets dataset(s)
 
-### Data model of the main_input dataset
+### Data model of the exposed dataset
 
-The data model of the <i>main_input</i> dataset is specified via
+The data model of the <i>exposedt</i> dataset is specified via
 
 * <i>unit_of_observation</i> (mandatory): this is the name of a variable that may be string or integer, and must have the same name and type across all input datasets
-* <i>date</i> (non mandatory): this is the name of a date variable, it may be specified if the mathcing is based on a date
+* <i>date</i> (non mandatory): this is the name of a date variable, it may be specified if the matching is based on a date
 * <i>
 
 ### Data model of the candidate_matches dataset
@@ -97,6 +97,7 @@ The exposed data table ...
 
 <i>candidate_matches</i>
 
+The candidate_matches data table ...
 ...
 
 <i>unit_of_observation</i>
