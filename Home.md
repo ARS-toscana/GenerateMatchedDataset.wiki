@@ -5,7 +5,8 @@
 * [Structure of input data](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#structure-of-input-data)
 * [Structure of output data](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#structure-of-output-data)
 * [Arguments of the function](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#arguments-of-the-function)
-* [Subfunctions](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#arguments-of-the-function)
+* [Subfunctions](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#subfunctions)
+* [Flow of the function](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#flow-of-the-function)
 * [Examples](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#examples)
 
 ## Context
