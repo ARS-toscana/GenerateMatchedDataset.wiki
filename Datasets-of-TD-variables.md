@@ -192,7 +192,7 @@ This is a variable that turns to 1 the whenever a person is recorded with a fami
 
 ## Creating a TD-multi-variable dataset based on TD-single-variable datasets
 
-The function [data.dable::foverlaps](https://www.rdocumentation.org/packages/data.table/versions/1.14.8/topics/foverlaps) can be used to create a TD-multi-variable dataset based on TD-single-variable datasets. 
+The function [GenerateTDDataset](https://github.com/ARS-toscana/GenerateTDDataset/wiki), based on data.dable::foverlaps, can be used to create a TD-multi-variable dataset based on TD-single-variable datasets. 
 
 
 
