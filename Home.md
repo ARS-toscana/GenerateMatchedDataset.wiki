@@ -78,9 +78,9 @@ output <- GenerateMatchedDataset(exposed = ...,
                                 additional_matching_rules = ...,                              
                                 rule_for_matching_on_dates = ...,                              
                                 output_matching = ...,                                
-                                sample_size_per_exposed = 1,                                
+                                sample_size_per_exposed = 1,
+                                methodology_for_bootstrapping = "No bootstrapping",                                
                                 number_of_bootstrapping_samples = ...,                                
-                                methodology_for_bootstrapping = ...,
                                 type_of_sampling = ...,
                                 exclude_sameUoO = TRUE,
                                 algorithm_for_matching = ...,
@@ -91,6 +91,7 @@ output <- GenerateMatchedDataset(exposed = ...,
 ```
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
 
+<b> Arguments describing the input datasets </b>
 
 <i>exposed</i>
 
@@ -106,6 +107,8 @@ The candidate_matches data table ...
 <i>unit_of_observation</i>
                                 
 ...
+
+<b> Arguments describing the matching </b>
 
 <i>type of matching</i> 
 
@@ -137,26 +140,6 @@ The candidate_matches data table ...
 
 ...
 
-<i>output_matching</i>
-
-...
-
-<i>sample_size_per_exposed</i>
-
-...
-
-<i>number_of_bootstrapping_samples</i>
-
-...
-
-<i>methodology_for_bootstrapping</i>
-
-...
-
-<i>type_of_sampling</i>
-
-...
-
 <i>exclude_sameUoO</i>
 
 ...
@@ -172,6 +155,34 @@ The candidate_matches data table ...
 <i>technical_details_of_matching</i>
 
 ...
+
+<i>output_matching</i>
+
+...
+
+<b> Arguments describing the sampling </b>
+
+<i>sample_size_per_exposed</i>
+
+...
+
+<i>type_of_sampling</i>
+
+...
+
+<b> Arguments describing the bootstrapping </b>
+
+<i>methodology_for_bootstrapping</i>
+
+The default for this argument is "No bootstrapping". Other options are "Sample exposed" and "Sample units of observations".
+
+<i>number_of_bootstrapping_samples</i>
+
+This argument is only allowed if <i>methodology_for_bootstrapping</i> is different from "No bootstrapping"
+
+...
+
+
 
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
