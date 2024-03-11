@@ -136,6 +136,8 @@ The candidate_matches data table ...
 
 <i>rule_for_matching_on_dates</i>
 
+'exact', 'with range', 'historical', 'historical with range'
+
 ...
 
 <i>exclude_sameUoO</i>
@@ -170,7 +172,7 @@ The candidate_matches data table ...
 
 <i>type_of_sampling</i>
 
-...
+'with repetition', ...
 
 <b> Arguments describing the bootstrapping </b>
 
