@@ -77,7 +77,8 @@ output <- GenerateMatchedDataset(exposed = ...,
                                 range_of_variables_with_range_matching = ..., 
                                 additional_matching_rules = ...,                              
                                 rule_for_matching_on_dates = ...,                              
-                                output_matching = ...,                                
+                                output_matching = ...,    
+                                seeds_for_sampling = ...,                            
                                 sample_size_per_exposed = 1,
                                 methodology_for_bootstrapping = "No bootstrapping",                                
                                 number_of_bootstrapping_samples = ...,                                
@@ -161,6 +162,10 @@ The candidate_matches data table ...
 ...
 
 <b> Arguments describing the sampling </b>
+<i>seeds_for_sampling</i> 
+
+...
+
 
 <i>sample_size_per_exposed</i>
 
