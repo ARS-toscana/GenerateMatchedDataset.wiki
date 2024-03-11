@@ -1,6 +1,6 @@
 ## Contents
 
-* [Context](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#context)
+* [Context](#context)
 * [Purpose](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#purpose)
 * [Structure of input data](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#structure-of-input-data)
 * [Structure of output data](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#structure-of-output-data)
