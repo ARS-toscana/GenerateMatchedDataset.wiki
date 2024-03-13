@@ -50,13 +50,13 @@ The data model of the <i>exposed</i> dataset is specified via
 
 ...
 
-[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
+[Back to the Wiki Contents](#contents)
 
 ## Notes
 
 ...
 
-[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
+[Back to the Wiki Contents](#contents)
 
 ## Arguments of the function
 
