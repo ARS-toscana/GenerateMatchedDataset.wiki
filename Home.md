@@ -46,9 +46,6 @@ The data model of the <i>exposed</i> dataset is specified via
 
 ...
 
-### Data model of the TD_variables_datasets dataset(s)
-
-...
 
 [Back to the Wiki Contents](#contents)
 
@@ -93,38 +90,38 @@ output <- GenerateMatchedDataset(exposed = ...,
 
 <i>exposed</i>
 
-The exposed data table ...
-
-...
+Name of a data.table. The exposed data table is the dataset where exposed are stored. The requirements on its data model are described in [this section](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#data-model-of-the-exposed-dataset). 
 
 <i>candidate_matches</i>
 
-The candidate_matches data table ...
-...
+Name of a data.table. The candidate_matches data table is the dataset where candidate matches are stored The requirements on its data model are described in [this section](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#data-model-of-the-candidate_matches-dataset).
 
 <i>unit_of_observation</i>
                                 
-...
+Character. It's the name of the variable included both in exposed and in candidate_matches where the value of the unit of observation is stored.
+
+Example: unit_of_observation = "person_id",
 
 <b> Arguments describing the matching </b>
 
 <i>type_of_matching</i> 
 
-'on variables', 'on variables, date, and TI variables', 'on variables, date, TI variables and TD variables'],  
-
-   - <i> currently implemented: no </i>
+'on variables', 'on variables and date' 
 
 ...
 
+   - <i> currently implemented: no and set to 'on variables and date' </i>
+
+
 <i>time_variable_in_exposed</i>
 
-Specifies the name of the variable in the exposed dataset where the value of t0 is stored. Only specified if type_of_matching is 'on variables, date, and TI variables', 'on variables, date, TI variables and TD variables'.
+Specifies the name of the variable in the exposed dataset where the value of t0 is stored. Only specified if type_of_matching is 'on variables and date'.
 
 <i>time_variables_in_candidate_matches</i>
 
 Specifies the pair of variables in the candidate_matches dataset that identify the interval of validity of the record. The first variable of the pair is the start of the interval, and the second the end, therefore the first must always be before or equal to the second. Moreover, two observations with the same value of UoO must have non-overlapping intervals.
 
-Only specified if type_of_matching is 'on variables, date, and TI variables', 'on variables, date, TI variables and TD variables'.
+Only specified if type_of_matching is 'on variables and date'.
 
    - <i> In the current implementation this is not available, instead a specification must be added in range_of_variables_with_range_matching  </i>
 
@@ -154,7 +151,7 @@ Character. The options are the following:
 
 <i>exclude_sameUoO</i>
 
-...
+Boolean, default 'TRUE'. If this is TRUE, and exposed cannot be matched to a candidate match with the same value of the variable unit_of_observation.
 
 <i>algorithm_for_matching</i>
 
@@ -162,7 +159,10 @@ Character. The options are the following:
 
 <i>threshold</i>
 
-This represents the maximum number of records that will be produced during a step of the matching/bootstrapping. This maximum will be estimated and the procedure will be split in batches in such a way that this threshold is not attained. If this is not specified, the procedure will not be split in batches.
+Integer. This represents the maximum number of records that will be produced during a step of the matching/bootstrapping. This maximum will be estimated and the procedure will be split in batches in such a way that this threshold is not attained. If this is not specified, the procedure will not be split in batches.
+
+Example: threshold = 10000000,
+
 <i>seeds_for_sampling</i> 
 
 This is a vector of numbers that will be used in the random steps of the procedure. The vector must be ... long.
@@ -195,6 +195,11 @@ The default for this argument is "No bootstrapping". Other options are "Sample e
 
 This argument is only allowed if <i>methodology_for_bootstrapping</i> is different from "No bootstrapping"
 
+<b> Auxiliary arguments</b>
+
+<i>temporary_folder</i>
+
+Name of the folder where temporary files are stored.
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
 
