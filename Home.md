@@ -144,15 +144,11 @@ Example: range_of_variables_with_range_matching = list(c(1,1),c(4,5.5))
 
 <i>rule_for_matching_on_dates</i>
 
-Character.
-
-'exact': the value of time_variable_in_exposed must be included between the extremes of the interval identified by time_variables_in_candidate_matches
-
-'with range': the value of time_variable_in_exposed with a range, specified ...,  must overlap the interval identified by time_variables_in_candidate_matches 
-
-'historical': the value of time_variable_in_exposed minus a time, specified ..., must be included between the extremes of the interval identified by time_variables_in_candidate_matches 
-
-'historical with range': the value of time_variable_in_exposed with a range, specified ..., minus a time, , specified ...,  must overlap the interval identified by time_variables_in_candidate_matches 
+Character. The options are the following:
+   - 'exact': the value of time_variable_in_exposed must be included between the extremes of the interval identified by time_variables_in_candidate_matches
+   - 'with range': the value of time_variable_in_exposed with a range, specified ...,  must overlap the interval identified by time_variables_in_candidate_matches 
+   - 'historical': the value of time_variable_in_exposed minus a time, specified ..., must be included between the extremes of the interval identified by time_variables_in_candidate_matches 
+   - 'historical with range': the value of time_variable_in_exposed with a range, specified ..., minus a time, , specified ...,  must overlap the interval identified by time_variables_in_candidate_matches 
 
  - <i> In the current implementation only 'exact' matching of dates is available:   </i>
 
