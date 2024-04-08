@@ -108,37 +108,53 @@ The candidate_matches data table ...
 
 <b> Arguments describing the matching </b>
 
-<i>type of matching</i> 
+<i>type_of_matching</i> 
 
 'on variables', 'on variables, date, and TI variables', 'on variables, date, TI variables and TD variables'],  
+
+   - <i> currently implemented: no </i>
 
 ...
 
 <i>time_variable_in_exposed</i>
 
-...
+Specifies the name of the variable in the exposed dataset where the value of t0 is stored. Only specified if type_of_matching is 'on variables, date, and TI variables', 'on variables, date, TI variables and TD variables'.
 
-<i>time_variables_in_candidate _matches</i>
+<i>time_variables_in_candidate_matches</i>
 
-...
+Specifies the pair of variables in the candidate_matches dataset that identify the interval of validity of the record. The first variable of the pair is the start of the interval, and the second the end, therefore the first must always be before or equal to the second. Moreover, two observations with the same value of UoO must have non-overlapping intervals.
+
+Only specified if type_of_matching is 'on variables, date, and TI variables', 'on variables, date, TI variables and TD variables'.
+
+   - <i> In the current implementation this is not available, instead a specification must be added in range_of_variables_with_range_matching  </i>
 
 <i>variables_with_exact_matching</i>
 
-...
+Vector of characters. This is the list of variables included both in exposed and in candidate_matches where the matching is requested to be exact. They can be of any type.
 
 <i>variables_with_range_matching</i>
 
-...
+Vector of characters. This is the list of variables included both in exposed and in candidate_matches where the matching is requested to be with a range. The range is futher specified in range_of_variables_with_range_matching, which cannot be missing is this argument is specified. They must be numeric or dates.
 
 <i>range_of_variables_with_range_matching</i>
 
-...
+List of pairs of numbers, as many as the elements of the vector variables_with_range_matching. If variables_with_range_matching is specified, then range_of_variables_with_range_matching must be specified as well: the first element of the pair specifies the lower extreme of the range to be subtracted from the coresponding element in variables_with_range_matching, and the second identifies the upper extreme, to be added to the corresponding element in variables_with_range_matching.
+
+Example: range_of_variables_with_range_matching = list(c(1,1),c(4,5.5))
 
 <i>rule_for_matching_on_dates</i>
 
-'exact', 'with range', 'historical', 'historical with range'
+Character.
 
-...
+'exact': the value of time_variable_in_exposed must be included between the extremes of the interval identified by time_variables_in_candidate_matches
+
+'with range': the value of time_variable_in_exposed with a range, specified ...,  must overlap the interval identified by time_variables_in_candidate_matches 
+
+'historical': the value of time_variable_in_exposed minus a time, specified ..., must be included between the extremes of the interval identified by time_variables_in_candidate_matches 
+
+'historical with range': the value of time_variable_in_exposed with a range, specified ..., minus a time, , specified ...,  must overlap the interval identified by time_variables_in_candidate_matches 
+
+ - <i> In the current implementation only 'exact' matching of dates is available:   </i>
 
 <i>exclude_sameUoO</i>
 
@@ -150,7 +166,10 @@ The candidate_matches data table ...
 
 <i>threshold</i>
 
-...
+This represents the maximum number of records that will be produced during a step of the matching/bootstrapping. This maximum will be estimated and the procedure will be split in batches in such a way that this threshold is not attained. If this is not specified, the procedure will not be split in batches.
+<i>seeds_for_sampling</i> 
+
+This is a vector of numbers that will be used in the random steps of the procedure. The vector must be ... long.
 
 <i>technical_details_of_matching</i>
 
@@ -162,14 +181,9 @@ The candidate_matches data table ...
 
 <b> Arguments describing the sampling </b>
 
-<i>seeds_for_sampling</i> 
-
-...
-
-
 <i>sample_size_per_exposed</i>
 
-...
+Integer. Its the number of matches that must be sampled for each exposed. 
 
 <i>type_of_sampling</i>
 
@@ -184,10 +198,6 @@ The default for this argument is "No bootstrapping". Other options are "Sample e
 <i>number_of_bootstrapping_samples</i>
 
 This argument is only allowed if <i>methodology_for_bootstrapping</i> is different from "No bootstrapping"
-
-...
-
-
 
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
