@@ -24,8 +24,8 @@ This function supports three types of matching, of increasing complexity
    * <b>on variables and date</b> this is a type of matching where time is involved. The dataset os exposed is meant to be observed on aspecific date, stored in a variable often referred to as 't0'. In the dataset of candidate matches, each record is only valid during a time interval, whose extremes are stored in two variables. This is a particular case of a dataset of time-dependent records, see [Dataset of TD variables](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables) for an explanation of what these datasets are. Units of observations in the <i>exposed</i> dataset are matched to those in <i>candidate_matches</i> based on a date, and units in <i>candidate_matches</i> may also be included in <i>exposed</i>, just on a different time span.
    
 Additionally, within each of the previous types of matching, the matching with a variable (irrespective of whether it is TI or TD) may fall into one of two types
-   * <b>exact</b>: this applies to all variable types and requests that the value of the variable in the unit in <i>main_input</i> is equal to the value in the unit in <i>candidate_matches</i>
-   * <b>within a range</b>: this only applies to numeric or date types and requests that the value of the variable in the unit in <i>main_input</i> falls within a range (-infalue,supvalue) centered in the value in the unit in <i>candidate_matches</i> 
+   * <b>exact</b>: this applies to all variable types and requests that the value of the variable in the unit in <i>exposed</i> is equal to the value in the unit in <i>candidate_matches</i>
+   * <b>within a range</b>: this only applies to numeric or date types and requests that the value of the variable in the unit in <i>exposed</i> falls within a range (-infalue,supvalue) centered in the value in the unit in <i>candidate_matches</i> 
 
 ## Structure of input data
 
@@ -61,7 +61,7 @@ The data model of the <i>exposed</i> dataset is specified via
 output <- GenerateMatchedDataset(exposed = ...,
                                 candidate_matches = ...,
                                 unit_of_observation = ...,
-                                type of matching = ['on variables', 'on variables, date, and TI variables', 'on variables, date, TI variables and TD variables'],  
+                                type of matching = ['on variables', 'on variables and date'],  
 				[
                                 time_variable_in_exposed = ...,
                                 time_variables_in_candidate _matches = ...,
@@ -73,7 +73,7 @@ output <- GenerateMatchedDataset(exposed = ...,
                                 output_matching = ...,    
                                 seeds_for_sampling = ...,                            
                                 sample_size_per_exposed = 1,
-                                methodology_for_bootstrapping = "No bootstrapping",                                
+                                methodology_for_bootstrapping = ["No bootstrapping", ...]                                
                                 number_of_bootstrapping_samples = ...,                                
                                 type_of_sampling = ...,
                                 exclude_sameUoO = TRUE,
