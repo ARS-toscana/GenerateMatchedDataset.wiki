@@ -15,6 +15,8 @@ Matching is a common methodology to generate datasets where two groups of study 
 
 While many functions are available in R to support matching, including [this](https://bookdown.org/paul/applied-causal-analysis/packages-functions.html) and [this](https://kosukeimai.github.io/MatchIt/), that provide rich sets of functionalities such as effect estimation, GenerateMatchedDataset has a focus on the generation of the matched dataset itself, including the case when time-dependent variables are used to match, and is agnostic with respect to how this dataset will be used.
 
+Bootstrapping is in essence a sequence of steps of matching. This is computationally very intensive.
+
 ## Purpose
 
 GenerateMatchedDataset takes as input at least two datasets, <i>exposed</i> and <i>candidate_matches</i>. The former lists units of observations just once, while the latter may observe units of observations across time. GenerateMatchedDataset generates pairwise combinations of the units of observations, matched on a number of criteria, which may or may not involve time. The complete set of pairs may be generated, or, a sampling and/or bootstrapping strategy may be specified.
@@ -26,6 +28,8 @@ This function supports three types of matching, of increasing complexity
 Additionally, within each of the previous types of matching, the matching with a variable (irrespective of whether it is TI or TD) may fall into one of two types
    * <b>exact</b>: this applies to all variable types and requests that the value of the variable in the unit in <i>exposed</i> is equal to the value in the unit in <i>candidate_matches</i>
    * <b>within a range</b>: this only applies to numeric or date types and requests that the value of the variable in the unit in <i>exposed</i> falls within a range (-infalue,supvalue) centered in the value in the unit in <i>candidate_matches</i> 
+
+Finally, as an option, the function executes bootstrapping. Two strategies for bootstrapping are implemented and are decsribed [in this page](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Strategies-for-bootstrapping). 
 
 ## Structure of input data
 
@@ -188,7 +192,10 @@ Integer. Its the number of matches that must be sampled for each exposed.
 
 <i>methodology_for_bootstrapping</i>
 
-The default for this argument is "No bootstrapping". Other options are "Sample exposed" and "Sample units of observations".
+The default for this argument is "No bootstrapping". Other options are "Sample exposed" and "Sample units of observations", and are decsribed [here](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Strategies-for-bootstrapping).
+
+ - <i> In the current implementation only 'Sample units of observations' is available, and is default if number_of_bootstrapping_samples is specified  </i>
+
 
 <i>number_of_bootstrapping_samples</i>
 
