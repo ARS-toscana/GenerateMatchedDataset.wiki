@@ -21,7 +21,7 @@ Bootstrapping is in essence a sequence of steps of matching. This is computation
 
 GenerateMatchedDataset takes as input at least two datasets, <i>exposed</i> and <i>candidate_matches</i>. The former lists units of observations just once, while the latter may observe units of observations across time. GenerateMatchedDataset generates pairwise combinations of the units of observations, matched on a number of criteria, which may or may not involve time. The complete set of pairs may be generated, or, a sampling and/or bootstrapping strategy may be specified.
 
-This function supports three types of matching, of increasing complexity
+This function supports two types of matching, of increasing complexity
    * <b>on variables</b> This is a type of matching where time is not involved: units of observations in the <i>exposed</i> dataset are matched to those in <i>candidate_matches</i> simply based on the values of a list of variables
    * <b>on variables and date</b> this is a type of matching where time is involved. The dataset os exposed is meant to be observed on aspecific date, stored in a variable often referred to as 't0'. In the dataset of candidate matches, each record is only valid during a time interval, whose extremes are stored in two variables. This is a particular case of a dataset of time-dependent records, see [Dataset of TD variables](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Datasets-of-TD-variables) for an explanation of what these datasets are. Units of observations in the <i>exposed</i> dataset are matched to those in <i>candidate_matches</i> based on a date, and units in <i>candidate_matches</i> may also be included in <i>exposed</i>, just on a different time span.
    
