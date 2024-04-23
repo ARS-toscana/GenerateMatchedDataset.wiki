@@ -99,3 +99,5 @@ If we set the threshold to 5, we can set 3 groups, as follows
 | 1   | 9      | 21  | 5                     | 1            |
 
 The first group contains the last row only, because it already fits the threshold. Then the second group contains the first and third combination, which total exactly the threshold. The remaining row is in the third batch.
+
+The code generating this example is stored [here](https://github.com/ARS-toscana/GenerateMatchedDataset/blob/development/Example%200/use_of_threshold.R).
