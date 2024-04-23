@@ -76,7 +76,9 @@ We can then merge the two aggregated datasets unique_combinations_exposed and un
 | 1   | 9      | 21  | 21    | 1                 | 3            | 3                |
 | 1   | 9      | 21  | 22    | 1                 | 2            | 2                |
 
-where the last column is the product of frequency_exposed x frequency_cm. This is the maximum frequency with which the corresponding combination of values of the matching variables in the exposed and candidate matches may appear in the matched dataset. However, since the matching is with range, if we want to obtain the frequency of the cìoccurrence of a combination in the <i>exposed</i>, we need to add the records with same values in the exposed, in this case, the last two rows. The result is the following.
+where the last column is the product of frequency_exposed x frequency_cm. This is the maximum frequency with which the corresponding combination of values of the matching variables in the exposed and candidate matches may appear in the matched dataset. 
+
+However, since the matching is with range, if we want to obtain the frequency of the occurrence of a combination in the <i>exposed</i>, we need to add the frequency of the records with same values in the exposed. In this example, the last two rows have the same combination of values in the exposed. The result is the following.
 
 <i>max_freq_of_combinations_of_values_in_exposed</i> 
 
