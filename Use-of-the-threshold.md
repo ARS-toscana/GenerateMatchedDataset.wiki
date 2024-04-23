@@ -88,3 +88,14 @@ where the last column is the product of frequency_exposed x frequency_cm. This i
 | 1   | 9      | 21  | 5                     |
 
 The rows of this dataset must be grouped in groups in an optimal manner, in such a way that the sum of the frequency of each group is below the threshold, the number of groups is minimal, and the distribution of variables within group is as homogeneous as possible.
+
+If we set the threshold to 5, we can set 3 groups, as follows
+
+| SES | REGION | age | frequency_combination | batch_number |
+|-----|--------|-----|-----------------------|--------------|
+| 2   | 1      | 45  | 4                     | 2            |
+| 2   | 5      | 36  | 2                     | 3            |
+| 1   | 5      | 26  | 1                     | 2            |
+| 1   | 9      | 21  | 5                     | 1            |
+
+The first group contains the last row only, because it already fits the threshold. Then the second group contains the first and third combination, which total exactly the threshold. The remaining row is in the third batch.
