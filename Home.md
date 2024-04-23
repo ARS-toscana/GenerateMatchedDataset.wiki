@@ -29,7 +29,9 @@ Additionally, within each of the previous types of matching, the matching with a
    * <b>exact</b>: this applies to all variable types and requests that the value of the variable in the unit in <i>exposed</i> is equal to the value in the unit in <i>candidate_matches</i>
    * <b>within a range</b>: this only applies to numeric or date types and requests that the value of the variable in the unit in <i>exposed</i> falls within a range (-infalue,supvalue) centered in the value in the unit in <i>candidate_matches</i> 
 
-Finally, as an option, the function executes bootstrapping. Two strategies for bootstrapping are implemented and are decsribed [in this page](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Strategies-for-bootstrapping). 
+Matching can be executet naively, or, in case the datasets are large or there are memory limitations, in an iterative manner, using a threshold. The use of the threshold is described with an example [here](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Use-of-the-threshold).
+
+Finally, as an option, the function executes bootstrapping. Two strategies for bootstrapping are implemented and are described [in this page](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Strategies-for-bootstrapping). 
 
 ## Structure of input data
 
@@ -150,7 +152,7 @@ Character. The options are the following:
    - 'historical': the value of time_variable_in_exposed minus a time, specified ..., must be included between the extremes of the interval identified by time_variables_in_candidate_matches 
    - 'historical with range': the value of time_variable_in_exposed with a range, specified ..., minus a time, , specified ...,  must overlap the interval identified by time_variables_in_candidate_matches 
 
- - <i> In the current implementation only 'exact' matching of dates is available:   </i>
+ - <i> In the current implementation only 'exact' matching of dates is available   </i>
 
 <i>exclude_sameUoO</i>
 
@@ -158,11 +160,13 @@ Boolean, default 'TRUE'. If this is TRUE, and exposed cannot be matched to a can
 
 <i>algorithm_for_matching</i>
 
-...
+String. It represents the mechanism to produce tha matching and/or each step of the bootstrapping. The possible values are
+  - 'naive': it means that matching is attempted directly
+  - 'with threshold': it means that matching is done in batches, attempting to avoid that datasets with number of rows larger than a specified threshold are ever created. If this si specified, <i>threshold</i> needs to be specified as well.
 
 <i>threshold</i>
 
-Integer. This represents the maximum number of records that will be produced during a step of the matching/bootstrapping. This maximum will be estimated and the procedure will be split in batches in such a way that this threshold is not attained. If this is not specified, the procedure will not be split in batches.
+Integer. Available if <i>algorithm_for_matching</i> is set to 'with theshold'. This represents the maximum number of records that will be produced during a step of the matching/bootstrapping. This maximum will be estimated and the procedure will be split in batches in such a way that this threshold is not attained. The procedure is explained with an example [here](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki/Use-of-the-threshold). If this is not specified, the procedure will not be split in batches.
 
 Example: threshold = 10000000,
 
