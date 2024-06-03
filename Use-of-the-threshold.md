@@ -95,7 +95,7 @@ For our purposes, we want to obtain the maximum frequency of the occurrence of a
 | 1   | 5      | 26  | 1                     |
 | 1   | 9      | 21  | 5                     |
 
-The rows of this dataset must be grouped in groups in an optimal manner, in such a way that the sum of the frequency of each group is below the threshold, the number of groups is minimal, and the distribution of variables within group is as homogeneous as possible.
+The rows of this dataset must be grouped in groups in an optimal manner, in such a way that the sum of the frequency of each group is below the threshold, the number of groups is minimal.
 
 If we set the threshold to 5, we can set 3 groups, as follows
 
