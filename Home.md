@@ -7,6 +7,7 @@
 * [Arguments of the function](#arguments-of-the-function)
 * [Subfunctions](#subfunctions)
 * [Flow of the function](#flow-of-the-function)
+* [How to install and use the package](#how-to-install-and-use-the-package)
 * [Examples](#examples)
 
 ## Context
