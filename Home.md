@@ -226,9 +226,41 @@ Name of the folder where temporary files are stored.
 
 [Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
 
+## How to install and use the package
+
+...
+
+[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
+
+
 ## Examples
 
 ### Example 1
 
 ...
 
+[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
+
+### Example 2
+
+...
+
+[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
+
+### Example 3
+
+...
+
+[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
+
+### Example 4
+
+...
+
+[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
+
+### Example 5
+
+...
+
+[Back to the Wiki Contents](https://github.com/ARS-toscana/GenerateMatchedDataset/wiki#contents)
