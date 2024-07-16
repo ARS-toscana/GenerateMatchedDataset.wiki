@@ -186,7 +186,8 @@ This is a vector of numbers that will be used in the random steps of the procedu
 
 <i>sample_size_per_exposed</i>
 
-Integer. Its the number of matches that must be sampled for each exposed. 
+If all matched records are to be saved: this must be set to N
+If sampling of matched records is requested: this is an integer, storing the number of matches that must be sampled for each exposed. 
 
 <i>type_of_sampling</i>
 
